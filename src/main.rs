@@ -2,6 +2,7 @@
 use std::io::{self, Write};
 
 fn main() {
+    let valid_commands = ["exit", "type", "echo"];
     // TODO: Uncomment the code below to pass the first stage
     loop {
         print!("$ ");
@@ -10,15 +11,19 @@ fn main() {
         let mut command = String::new();
         io::stdin().read_line(&mut command).unwrap();
 
-        match command.trim() {
+        let parts: Vec<&str> = command.trim().split(" ").collect();
+
+        match parts[0] {
             "exit" => break,
-            cmd => {
-                if cmd.starts_with("echo ") {
-                    println!("{}", &cmd[5..]);
+            "echo" => println!("{}", parts[1..].join(" ")),
+            "type" => {
+                if valid_commands.contains(&parts[1]) {
+                    println!("{} is a shell builtin", parts[1]);
                 } else {
-                    println!("{}: command not found", command.trim())
+                    println!("{}: not found", parts[1]);
                 }
             }
+            _ => println!("{}: command not found", command.trim()),
         }
 
         // println!("{}: command not found", command.trim())
