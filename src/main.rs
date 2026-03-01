@@ -12,7 +12,13 @@ fn main() {
 
         match command.trim() {
             "exit" => break,
-            _ => println!("{}: command not found", command.trim()),
+            cmd => {
+                if cmd.starts_with("echo ") {
+                    println!("{}", &cmd[5..]);
+                } else {
+                    println!("{}: command not found", command.trim())
+                }
+            }
         }
 
         // println!("{}: command not found", command.trim())
